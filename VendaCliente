@@ -1,0 +1,48 @@
+class Endereco {
+    constructor(
+        public rua: string,
+        public numero: number,
+        public cidade: string,
+        public estado: string
+    ) {}
+}
+
+class Telefone {
+    constructor(
+        public ddd: string,
+        public numero: number,
+        public tipo: string
+    ) {}
+}
+
+class Produto {
+    constructor(
+        public codigo: number,
+        public descricao: string,
+        public valor: number
+    ) {}
+}
+
+class Cliente {
+    constructor(
+        public nome: string,
+        public cpf: number,
+        public data_nascimento: number,
+        public sexo: string,
+        public endereco: Endereco,
+        public telefones: Telefone[]
+    ) {}
+}
+
+class Venda {
+    constructor(
+        public codigo: number,
+        public data: number,
+        public cliente: Cliente,
+        public produtos: Produto[]
+    ) {}
+
+    public calcularTotal(): number {
+        return this.produtos.reduce((total, produto) => total + produto.valor, 0);
+    }
+}
